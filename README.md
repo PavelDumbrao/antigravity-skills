@@ -1,6 +1,6 @@
 # antigravity-skills — Боевые скиллы для Google Antigravity (без сокращений)
 
-Открытая коллекция из **8 полных production-скиллов** для **Google Antigravity** (подходят также для Claude Code, Codex, Cursor, ZCode и OpenCode): генерация фото встроенным **Nano Banana 3**, работа с **Google Flow (`flow2api`)**, **Google Vids (`vids2api`)**, **Flow Music (`Lyria 4`)**, промптинг **Omni 1.2 Flash**, **4K Reels**, V2V-мосты и перенос движений, **YesCaptcha** и монтаж **FFmpeg**.
+Открытая коллекция из **9 полных production-скиллов** для **Google Antigravity** (подходят также для Claude Code, Codex, Cursor, ZCode и OpenCode): генерация фото встроенным **Nano Banana 3**, работа с **Google Flow (`flow2api`)**, **Google Vids (`vids2api`)**, **Flow Music (`Lyria 4`)**, **Google Colab (CLI, MCP, REST API, GPU/4K upscale)**, промптинг **Omni 1.2 Flash**, **4K Reels**, V2V-стыки и перенос движений, **YesCaptcha** и монтаж **FFmpeg**.
 
 > **Важно: скиллы выложены БЕЗ единого сокращения.**
 > В каждом файле сохранены 100% оригинальных строк — все разделы **«Грабли / Уроки»**, баги с датами проверки, обходы ошибок API, скрипты, шаблоны промптов и чек-листы. Из репозитория убраны только личные ключи, пароли, почта и личный ID голоса (заменены на `.env.example` и понятные плейсхолдеры).
@@ -12,7 +12,7 @@
 Откройте Antigravity (или Claude Code / Codex / Cursor) и отправьте промпт:
 
 ```text
-Склонируй репозиторий https://github.com/PavelDumbrao/antigravity-skills, прочитай AGENTS.md и установи мне все 8 скиллов без сокращений через install.sh. Если у меня ещё не настроены flow2api / vids2api, подскажи следующие шаги.
+Склонируй репозиторий https://github.com/PavelDumbrao/antigravity-skills, прочитай AGENTS.md и установи мне все 9 скиллов без сокращений через install.sh. Если у меня ещё не настроены flow2api / vids2api, подскажи следующие шаги.
 ```
 
 Или установите вручную из терминала:
@@ -27,7 +27,7 @@ bash install.sh --claude # установит в ~/.agents/skills/ и ~/.claude/
 
 ---
 
-## Что внутри (все 8 скиллов целиком)
+## Что внутри (все 9 скиллов целиком)
 
 | # | Скилл | Строк в `SKILL.md` | Доп. файлы в папке | Зачем нужен |
 |---|---|---|---|---|
@@ -39,6 +39,7 @@ bash install.sh --claude # установит в ~/.agents/skills/ и ~/.claude/
 | 6 | [`video-motion-transfer-prompts`](skills/video-motion-transfer-prompts/SKILL.md) | 136 | `templates/motion-transfer-templates.md` (194L) | Универсальные шаблоны переноса движений и пластики с ролика-донора с заменой персонажа, локации и логотипа (`@ref1..N`, Wan 3.0, Seedance 2.0/2.5, HappyHorse) |
 | 7 | [`yescaptcha-api`](skills/yescaptcha-api/SKILL.md) | 82 | `docs/reference.md`, `scripts/yescaptcha_client.py` | Интеграция YesCaptcha API (`reCAPTCHA v3/v2`, `Turnstile`, `Image OCR`) для авто-фолбека капчи в `flow2api` и софте |
 | 8 | [`ffmpeg-video-postproduction`](skills/ffmpeg-video-postproduction/SKILL.md) | 131 | `references/recipes.md` (266L), `scripts/*`, `agents/openai.yaml` | Надёжный FFmpeg-постпродакшн: нормализация FPS/разрешения, склейки, громкость `-14 LUFS`, удаление брака, контакт-листы, детекторы чёрных и зависших кадров |
+| 9 | [`colab-cli`](skills/colab-cli/SKILL.md) | 169 | `references/agent-channels.md` (106L), `references/remotion-cpu-render.md` (87L), `scripts/*` | Облачный GPU/рендер в Google Colab: Colab CLI (`run`, `new`, `exec`), удалённый Colab MCP, REST API, `agy` в Colab, 4K-апскейл видео (`SeedVR2`/`RelayVSR`/`ClearReality`), рендер Remotion и все лимиты CU |
 
 ---
 
@@ -48,6 +49,7 @@ bash install.sh --claude # установит в ~/.agents/skills/ и ~/.claude/
 1. В `skills/flow2api-media/scripts/`: скопируйте `f2a.env.example` → `f2a.env` и `vids.env.example` → `vids.env`, вписав свои локальные ключи/токены.
 2. В тексте скиллов замените под свои задачи (или попросите агента сделать это в ваших локальных настройках):
    - `<your-google-account@gmail.com>` / `<your-google-account>` — ваша учётная запись Google AI Pro / Ultra;
+   - `<YOUR_COLAB_GCP_PROJECT>` — ID вашего GCP-проекта (если подключаете удалённый MCP или REST API Google Colab);
    - `<YOUR_ELEVENLABS_VOICE_ID>` — ваш Voice ID в ElevenLabs.
 
 ---

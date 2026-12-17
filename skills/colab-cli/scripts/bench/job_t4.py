@@ -1,0 +1,5 @@
+exec(open("/content/common.py").read())
+setup()
+bench("t4_base", "--concurrency=2", "0-149")
+bench("t4_angle_egl", "--concurrency=2 --gl=angle-egl", "0-149")
+bench("t4_vulkan", "--concurrency=2 --gl=vulkan", "0-149")

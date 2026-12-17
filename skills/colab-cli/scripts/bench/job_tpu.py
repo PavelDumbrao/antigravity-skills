@@ -1,0 +1,8 @@
+exec(open("/content/common.py").read())
+setup()
+bench("c12", "--concurrency=12")
+bench("c24", "--concurrency=24")
+bench("c32", "--concurrency=32")
+bench("c24_ovt", "--concurrency=24 --offthreadvideo-threads=8")
+bench("c24_ovt_cache", "--concurrency=24 --offthreadvideo-threads=8 --offthreadvideo-cache-size-in-bytes=8000000000")
+bench("c24_vulkan", "--concurrency=24 --gl=vulkan")
