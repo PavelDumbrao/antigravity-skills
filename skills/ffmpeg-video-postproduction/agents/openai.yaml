@@ -1,0 +1,4 @@
+interface:
+  display_name: "FFmpeg Video Postproduction"
+  short_description: "Монтаж, звук, экспорт и QA через FFmpeg"
+  default_prompt: "Use $ffmpeg-video-postproduction to inspect, assemble, mix, export, and technically verify these media files."

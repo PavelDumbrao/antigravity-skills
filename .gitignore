@@ -1,0 +1,10 @@
+# Ignore live secrets, caches, and OS metadata
+*.env
+.env
+!*.env.example
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+node_modules/
+.venv/
